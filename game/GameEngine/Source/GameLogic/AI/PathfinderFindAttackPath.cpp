@@ -591,7 +591,6 @@ extern TerrainLogic *TheTerrainLogic;
 class CRCParameterCheck;
 extern CRCParameterCheck *TheCRCParameterCheck;
 extern bool Glo012F0239;
-extern "C" void *bfmeRetailCritterDesyncSink;
 extern "C" void __cdecl bfmeRetailCritterDesyncLog(CRCParameterCheck *, const char *, ...);
 
 #define CHECKDEST_LOG(args) \
@@ -882,7 +881,7 @@ inline __declspec(noinline) Bool Pathfinder::rva003DF580(const Object *obj, Int 
 	}
 	*allyGoalCount = 0;
 
-	CHECKDEST_LOG(((CRCParameterCheck *)bfmeRetailCritterDesyncSink,
+	CHECKDEST_LOG((static_cast<CRCParameterCheck *volatile &>(TheCRCParameterCheck),
 		"          BEGIN cell iteration (deep innards), i from %d to %d, j from %d to %d",
 		cellX - iRadius, cellX + numCellsAbove, cellY - iRadius, cellY + numCellsAbove));
 
