@@ -192,7 +192,7 @@ void LANAPI::OnGameOptions(BfmeNetAddress *sender, UnsignedInt playerSlot,
 	{
 		AsciiString key;
 		AsciiString munkee = options;
-		munkee.nextToken(&key, "=");
+		munkee.StringBase<char>::nextToken(&key, "=");
 
 		LANGameSlot *slot = SLOT(playerSlot);
 		if (!slot)
@@ -225,7 +225,7 @@ void LANAPI::OnGameOptions(BfmeNetAddress *sender, UnsignedInt playerSlot,
 			Bool change = false;
 			Bool shouldUnaccept = false;
 			AsciiString key;
-			options.nextToken(&key, "=");
+			options.StringBase<char>::nextToken(&key, "=");
 			Int val = atoi(options.str() + 1);
 			LANGameSlot *slot = SLOT(playerSlot);
 			if (!slot)

@@ -1,4 +1,4 @@
-// cl: /DNDEBUG /MD /GX
+// cl: /DNDEBUG /MD /GX /Igame/Libraries/Source/WWVegas/WWLib
 // readable body of ?init@LANAPI@@UAEXXZ: game/GameEngine/Source/GameNetwork/lanapi.cpp
 
 // The six LANAPI bodies that turn on our own address on the LAN.
@@ -101,21 +101,7 @@ private:
 	UDP *m_udp;
 };
 
-// upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/Common/AsciiString.h
-class AsciiString
-{
-public:
-	void set(const char *text, Int length);
-
-	AsciiString &operator=(const char *text)
-	{
-		set(text, text ? (Int)strlen(text) : 0);
-		return *this;
-	}
-
-private:
-	void *m_data;
-};
+#include "ascii_string.h"
 
 // upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/Common/UnicodeString.h
 struct BfmeUnicodeStringData
@@ -321,13 +307,13 @@ void LANAPI::init(void)
 	char userName[USER_NAME_BUFFER];
 	if (!GetUserNameA(userName, &bufferSize))
 		strcpy(userName, "unknown");
-	m_userName = userName;
+	m_userName.StringBase<char>::set(userName, (Int)strlen(userName));
 
 	bufferSize = COMPUTER_NAME_BUFFER;
 	char computerName[COMPUTER_NAME_BUFFER];
 	if (!GetComputerNameA(computerName, &bufferSize))
 		strcpy(computerName, "unknown");
-	m_hostName = computerName;
+	m_hostName.StringBase<char>::set(computerName, (Int)strlen(computerName));
 }
 
 // ?requestGameJoinDirectConnectAddress@LANAPI@@UAEXPAUBfmeNetAddress@@@Z

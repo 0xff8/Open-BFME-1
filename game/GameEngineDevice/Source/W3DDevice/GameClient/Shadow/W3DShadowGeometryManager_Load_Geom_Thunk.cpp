@@ -1,4 +1,4 @@
-// cl: /DNDEBUG /MD /EHsc
+// cl: /DNDEBUG /MD /EHsc /Igame/Libraries/Source/WWVegas/WWLib
 // readable body of ?Load_Geom@W3DShadowGeometryManager@@QAEHPAVRenderObjClass@@PBD@Z: game/GameEngineDevice/Source/W3DDevice/GameClient/Shadow/W3DVolumetricShadow.cpp
 // Open-BFME5: clean C++ reconstruction of W3DShadowGeometryManager::Load_Geom.
 
@@ -48,34 +48,7 @@ private:
 	HashableClass *NextHash;
 };
 
-// The BFME StringBase header is eight bytes (refcount, length, capacity), so
-// its character data begins at m_data+8.  set() remains an out-of-line call;
-// str() is the tiny accessor inlined by the retail compiler.
-// upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/Common/AsciiString.h
-struct AsciiStringData
-{
-	int refCount;
-	unsigned short length;
-	unsigned short capacity;
-	char data[1];
-};
-
-// upstream layout: inputs/reference/CnC_Generals_Zero_Hour/GeneralsMD/Code/GameEngine/Include/Common/AsciiString.h
-class AsciiString
-{
-public:
-	AsciiString(void) : m_data(0) {}
-	~AsciiString(void);
-	void set(const char *text, int length);
-	const char *str(void) const
-	{
-		static const char nullCharacter = 0;
-		return m_data ? (const char *)((const char *)m_data + 8) : &nullCharacter;
-	}
-
-private:
-	AsciiStringData *m_data;
-};
+#include "ascii_string.h"
 
 class W3DShadowGeometryMesh
 {
@@ -120,7 +93,7 @@ public:
 	{
 		AsciiString *namebuf = &m_namebuf;
 		int length = name ? (int)strlen(name) : 0;
-		namebuf->set(name, length);
+		namebuf->StringBase<char>::set(name, length);
 	}
 
 private:
